@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список клиентов</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        .adult { color: green; }
+        .minor { color: red; }
+        .client-card { margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <h1>Список клиентов</h1>
+
+    {% for client in clients %}
+        <div class="client-card {% if client.is_adult %}adult{% else %}minor{% endif %}">
+            <h3>Клиент №{{ forloop.counter }}</h3>
+            <p>
+                Фамилия: {{ client.surname }} <br>
+                Имя: {{ client.name }} <br>
+                Отчество: {{ client.patronymic }} <br>
+                Дата рождения: {{ client.birth_date|date:"d.m.Y" }}
+            </p>
+        </div>
+    {% endfor %}
+
+</body>
+</html>
